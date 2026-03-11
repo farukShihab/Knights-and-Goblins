@@ -1,0 +1,105 @@
+[gd_scene load_steps=7 format=4 uid="uid://bf571qjofl7b"]
+
+[ext_resource type="PackedScene" uid="uid://bdn04dtrsquow" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bwag1an2phrjm" path="res://scenes/goblin.tscn" id="2_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://bjkcnnub0kik1" path="res://assets/tileset16x16.png" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://c86755nmsshoc" path="res://scenes/platform.tscn" id="3_lnu2h"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
+texture = ExtResource("2_yqjtg")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(4.136751, -8, 8, -8, 8, 3.2374573, 4.3166084, -4.13675)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -4.136751, -8, -4.136751, -4.13675, -8, 3.057598)
+5:0/0 = 0
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2.1583042, 4.4964676, 2.5180225, 1.6187286, 4.4964695, -1.6187286, 4.856186, -4.856186, 2.3381634, -8, -1.978445)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2.1583042, -8, -3.5971737)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2.1583042, -8, -1.978445)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.7770329, -8, -1.978445)
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lnu2h"]
+physics_layer_0/collision_layer = 3
+sources/0 = SubResource("TileSetAtlasSource_yqjtg")
+
+[node name="Game" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_uwrxv")]
+position = Vector2(58, 21)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAD//wEAAAACAAAAAAAAAAEAAAACAAAAAAD+/wEAAAACAAAAAAD9/wEAAAABAAEAAAD9/wAAAAAGAAEAAAD9////AAAGAAEAAAD9//7/AAAGAAEAAAD9//3/AAAGAAEAAAD9//z/AAAGAAEAAAD9//v/AAAGAAAAAAD+//v/AAAGAAAAAAD///v/AAAGAAAAAAAAAPv/AAAGAAAAAAABAPv/AAAGAAAAAAACAPv/AAAGAAAAAAADAPv/AAAGAAAAAAAEAPv/AAAGAAAAAAAFAPv/AAAGAAAAAAAGAPv/AAAGAAAAAAAHAPv/AAAGAAAAAAAIAPv/AAAGAAAAAAAJAPv/AAAGAAAAAAAKAPv/AAAGAAAAAAALAPv/AAAGAAAAAAAMAPv/AAAGAAAAAAANAPv/AAAGAAAAAAANAPz/AAAGAAEAAAANAP3/AAAGAAEAAAANAP7/AAAGAAEAAAANAP//AAAGAAEAAAANAAAAAAAGAAEAAAD9/wIAAAABAAEAAAD9/wMAAAABAAEAAAD9/wQAAAABAAEAAAD9/wUAAAAGAAEAAAD9/wYAAAAGAAEAAAD9/wcAAAAGAAEAAAD9/wgAAAABAAEAAAD+/wgAAAABAAAAAAD//wgAAAAGAAAAAAAAAAgAAAAGAAAAAAABAAgAAAAGAAAAAAACAAgAAAAGAAAAAAADAAgAAAADAAAAAAAFAAgAAAABAAAAAAAGAAgAAAADAAAAAAAGAAkAAAACAAIAAAAHAAkAAAACAAEAAAAIAAkAAAACAAEAAAAJAAkAAAAIAAIAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAALAAgAAAACAAEAAAAMAAgAAAAHAAIAAAANAAgAAAAIAAIAAAAOAAgAAAAGAAIAAAAOAAcAAAAGAAEAAAAOAAYAAAAGAAEAAAAOAAUAAAAGAAEAAAAOAAQAAAAGAAEAAAAOAAMAAAAGAAEAAAAOAAIAAAADAAEAAAANAAIAAAABAAEAAAANAAEAAAAGAAEAAAD+/wIAAAAHAAEAAAD//wIAAAAIAAEAAAAAAAIAAAACAAEAAAABAAIAAAADAAEAAAABAAMAAAADAAEAAAAAAAMAAAAHAAIAAAD//wMAAAAIAAIAAAD+/wMAAAAHAAIAAAD+/wQAAAACAAIAAAD//wQAAAACAAIAAAAAAAQAAAACAAIAAAABAAQAAAADAAIAAAACAAEAAAAEAAAAAAAGAAMAAAAGAAAAAAAGAAQAAAAGAAEAAAAJAAIAAAAIAAIAAAAJAAMAAAACAAIAAAAEAAcAAAAGAAAAAAAGAAYAAAAGAAIAAAAKAAIAAAADAAEAAAAKAAMAAAADAAIAAAAJAAEAAAACAAEAAAAKAAEAAAADAAEAAAAIAAAAAAABAAAAAAAJAAAAAAACAAAAAAAKAAAAAAADAAAAAAALAAAAAAAEAAAAAAAGAAAAAAAAAAAAAAAEAPz/AAAGAAEAAAAEAP3/AAAGAAEAAAABAAEAAAADAAAAAAAEAAgAAAAGAAEAAAAEAAkAAAACAAIAAAAHAAAAAAABAAAAAAAGAAUAAAADAAEAAAAHAAEAAAABAAEAAAAHAAIAAAABAAEAAAAHAAMAAAABAAIAAAAIAAMAAAACAAIAAAAIAAEAAAACAAEAAAAIAAIAAAACAAEAAAAEAP7/AAAGAAIAAAAFAAUAAAABAAAAAAAEAAUAAAAAAAAAAAAFAAMAAAAAAAAAAAADAAcAAAAAAAAAAAAFAAcAAAAEAAAAAAD9/wkAAAABAAIAAAD+/wkAAAACAAIAAAD//wkAAAACAAIAAAAAAAkAAAACAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAIAAAADAAkAAAACAAIAAAAFAAkAAAACAAIAAAABAAAAAAAFAAAAAAACAAcAAAAFAAAAAAAJAP//AAAFAAAAAAAHAP//AAAFAAAAAAAHAAoAAAABAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAADAAIAAAAMAAkAAAABAAIAAAANAAkAAAADAAIAAAA=")
+tile_set = SubResource("TileSet_lnu2h")
+
+[node name="Plotforms" type="Node2D" parent="."]
+
+[node name="Platform" parent="Plotforms" instance=ExtResource("3_lnu2h")]
+position = Vector2(333, 87)
+
+[node name="Platform2" parent="Plotforms" instance=ExtResource("3_lnu2h")]
+position = Vector2(365, 87)
+
+[node name="Goblins" type="Node2D" parent="."]
+
+[node name="Goblin" parent="Goblins" instance=ExtResource("2_lbhrr")]
+position = Vector2(-76, 24)
+
+[node name="Goblin2" parent="Goblins" instance=ExtResource("2_lbhrr")]
+position = Vector2(-19, 480)
+
+[node name="Goblin3" parent="Goblins" instance=ExtResource("2_lbhrr")]
+position = Vector2(586, 527)
+
+[node name="Goblin4" parent="Goblins" instance=ExtResource("2_lbhrr")]
+position = Vector2(817, 464)
+
+[node name="Goblin5" parent="Goblins" instance=ExtResource("2_lbhrr")]
+position = Vector2(579, -45)
